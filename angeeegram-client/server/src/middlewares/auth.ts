@@ -1,18 +1,27 @@
-import { NextFunction, Request, Response } from "express";
+import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
-import { env } from "../config/env";
 
-export type AuthReq = Request & { userId?: string };
+export interface AuthRequest extends Request {
+  userId?: string;
+}
 
-export function requireAuth(req: AuthReq, res: Response, next: NextFunction) {
-  const h = req.headers.authorization;
-  const token = h?.startsWith("Bearer ") ? h.slice(7) : undefined;
-  if (!token) return res.status(401).json({ error: "Unauthorized" });
+export function requireAuth(
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+) {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith("Bearer ")) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+
+  const token = header.slice(7);
   try {
-    const payload = jwt.verify(token, env.JWT_SECRET) as { sub: string };
-    req.userId = payload.sub;
+    const secret = process.env.JWT_SECRET || "dev_secret";
+    const payload = jwt.verify(token, secret) as { userId: string };
+    req.userId = payload.userId;
     next();
   } catch {
-    res.status(401).json({ error: "Invalid token" });
+    return res.status(401).json({ error: "Unauthorized" });
   }
 }

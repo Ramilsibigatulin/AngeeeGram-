@@ -3,15 +3,16 @@ import { Slot } from "@radix-ui/react-slot";
 import { cn } from "../utils/cn";
 
 const button = cva(
-  "inline-flex items-center justify-center rounded-2xl px-4 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-offset-0 h-10",
+  "inline-flex items-center justify-center rounded-2xl px-4 text-sm font-medium transition will-change-transform focus-visible:ring-2 focus-visible:ring-offset-0 h-10 active:scale-[.98]",
   {
     variants: {
       variant: {
         primary:
-          "bg-accent hover:opacity-90 text-white shadow-[0_10px_30px_rgba(0,0,0,.35)]",
+          "text-white shadow-[0_10px_30px_rgba(0,0,0,.35)] bg-[linear-gradient(90deg,var(--color-accent),var(--color-accent-2))] hover:opacity-95 glow",
         outline:
-          "border border-white/10 bg-transparent hover:bg-white/5 text-white",
+          "border border-white/15 bg-transparent hover:bg-white/5 text-white",
         ghost: "hover:bg-white/5 text-white",
+        glass: "glass text-white",
       },
       size: {
         sm: "h-8 px-3 text-xs",

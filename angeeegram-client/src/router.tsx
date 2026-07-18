@@ -1,25 +1,21 @@
-// src/router.tsx
-import {
-  createRootRouteWithContext,
+﻿import {
+  createRootRoute,
   createRoute,
   createRouter,
   Outlet,
-  redirect,
 } from "@tanstack/react-router";
 import { Navbar } from "./widgets/Navbar";
-import { useAuthStore } from "./store/auth";
 import FeedPage from "./pages/Feed";
 import ProfilePage from "./pages/Profile";
 import PostPage from "./pages/Post";
 import SearchPage from "./pages/Search";
 import LoginPage from "./pages/auth/Login";
 import RegisterPage from "./pages/auth/Register";
+import Protected from "./layouts/Protected";
 
-type Ctx = { requireAuth: () => void };
-
-const RootRoute = createRootRouteWithContext<Ctx>()({
+const RootRoute = createRootRoute({
   component: () => (
-    <div className="min-h-screen bg-ink text-white">
+    <div className="min-h-screen text-white">
       <Navbar />
       <div className="container mx-auto px-4 py-6">
         <Outlet />
@@ -28,64 +24,31 @@ const RootRoute = createRootRouteWithContext<Ctx>()({
   ),
 });
 
-const IndexRoute = createRoute({
+const ProtectedRoute = createRoute({
   getParentRoute: () => RootRoute,
-  path: "/",
-  beforeLoad: ({ context }) => context.requireAuth(),
-  component: FeedPage,
+  id: "protected",
+  component: () => (
+    <Protected>
+      <Outlet />
+    </Protected>
+  ),
 });
 
-const ProfileRoute = createRoute({
-  getParentRoute: () => RootRoute,
-  path: "/u/$username",
-  beforeLoad: ({ context }) => context.requireAuth(),
-  component: ProfilePage,
-});
+const IndexRoute   = createRoute({ getParentRoute: () => ProtectedRoute, path: "/",               component: FeedPage });
+const ProfileRoute = createRoute({ getParentRoute: () => ProtectedRoute, path: "/u/$username",    component: ProfilePage });
+const PostRoute    = createRoute({ getParentRoute: () => ProtectedRoute, path: "/post/$postId",   component: PostPage });
+const SearchRoute  = createRoute({ getParentRoute: () => ProtectedRoute, path: "/search",         component: SearchPage });
 
-const PostRoute = createRoute({
-  getParentRoute: () => RootRoute,
-  path: "/post/$postId",
-  beforeLoad: ({ context }) => context.requireAuth(),
-  component: PostPage,
-});
-
-const SearchRoute = createRoute({
-  getParentRoute: () => RootRoute,
-  path: "/search",
-  beforeLoad: ({ context }) => context.requireAuth(),
-  component: SearchPage,
-});
-
-const LoginRoute = createRoute({
-  getParentRoute: () => RootRoute,
-  path: "/auth/login",
-  component: LoginPage,
-});
-
-const RegisterRoute = createRoute({
-  getParentRoute: () => RootRoute,
-  path: "/auth/register",
-  component: RegisterPage,
-});
+const LoginRoute    = createRoute({ getParentRoute: () => RootRoute, path: "/auth/login",    component: LoginPage });
+const RegisterRoute = createRoute({ getParentRoute: () => RootRoute, path: "/auth/register", component: RegisterPage });
 
 const routeTree = RootRoute.addChildren([
-  IndexRoute,
-  ProfileRoute,
-  PostRoute,
-  SearchRoute,
+  ProtectedRoute.addChildren([IndexRoute, ProfileRoute, PostRoute, SearchRoute]),
   LoginRoute,
   RegisterRoute,
 ]);
 
-export const router = createRouter({
-  routeTree,
-  context: {
-    requireAuth: () => {
-      const { isAuthed } = useAuthStore.getState();
-      if (!isAuthed) throw redirect({ to: "/auth/login" });
-    },
-  },
-});
+export const router = createRouter({ routeTree });
 
 declare module "@tanstack/react-router" {
   interface Register {

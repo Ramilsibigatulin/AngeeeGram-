@@ -1,10 +1,8 @@
-export type UserRef = { username: string; name: string; avatarUrl?: string };
-
-export type Post = {
+﻿export type Post = {
   id: string;
-  author: UserRef;
+  author: { username: string; name: string; avatarUrl?: string };
   text: string;
   imageUrl?: string;
   likes: number;
-  createdAt: string; // ISO
+  createdAt: string;
 };

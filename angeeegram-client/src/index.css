@@ -1,78 +1,71 @@
 @import "tailwindcss";
 
-/* Свои цвета через @theme (v4) */
+/* Брендовые токены Angeee Milli */
 @theme {
-  --color-accent: #7c5cff;
-  --color-ink: #0b0b0f;
-  --color-card: #111116;
-  --color-soft: #1a1b22;
+  --color-ink: #0b0b10; /* фон */
+  --color-card: #111118; /* карточки */
+  --color-soft: #161722; /* поля/поверхности */
+  --color-accent: #8b5cff; /* фиолетовый неон */
+  --color-accent-2: #ff4d9d; /* розовый неон */
+  --color-ok: #2ecc71;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji",
+    sans-serif;
+  --font-brand: "Space Grotesk", var(--font-sans);
 }
 
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
 }
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+html,
+body,
+#root {
+  height: 100%;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  font-family: var(--font-sans);
+  background: radial-gradient(
+      1200px 800px at 0% -10%,
+      color-mix(in srgb, var(--color-accent) 16%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      1200px 800px at 110% 110%,
+      color-mix(in srgb, var(--color-accent-2) 14%, transparent),
+      transparent 60%
+    ),
+    var(--color-ink);
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* Аккуратный «неоновый» ореол для ховеров */
+.glow:hover {
+  filter: drop-shadow(
+    0 0 0.4rem color-mix(in srgb, var(--color-accent) 60%, transparent)
+  );
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+/* Градиентный текст для логотипа/заголовков */
+.text-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent),
+    var(--color-accent-2)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+/* Стеклянные поверхности (для карточек/панелей) */
+.glass {
+  background-color: color-mix(in srgb, white 6%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, white 12%, transparent);
+}
+
+/* Уплотнить сабтилы */
+.subtle {
+  color: color-mix(in srgb, white 60%, transparent);
 }

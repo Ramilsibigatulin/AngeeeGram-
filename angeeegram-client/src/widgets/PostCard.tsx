@@ -12,7 +12,7 @@ export default function PostCard({
   onLike?: (id: string) => void;
 }) {
   return (
-    <Card className="p-4">
+    <Card className="p-4 transition hover:translate-y-[-1px] hover:shadow-[0_16px_40px_rgba(0,0,0,.45)]">
       <div className="flex gap-3">
         <Avatar src={post.author.avatarUrl} alt={post.author.name} />
         <div className="flex-1">
@@ -20,7 +20,7 @@ export default function PostCard({
             <Link
               to="/u/$username"
               params={{ username: post.author.username }}
-              className="font-medium hover:underline"
+              className="font-medium hover:underline hover:text-accent"
             >
               {post.author.name}
             </Link>
